@@ -1,0 +1,60 @@
+import os
+import pytest
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
+from utilities.readProperties import ReadConfig
+
+@pytest.fixture()
+def setup():
+    chrome_options = Options()
+
+    # The primary flag to disable profile-based alerts and saved credentials
+    chrome_options.add_argument("--incognito")
+
+    # These additional flags ensure the "Automation" header doesn't
+    # trigger security popups while in incognito
+    chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+    chrome_options.add_experimental_option("useAutomationExtension", False)
+
+    driver = webdriver.Chrome(options=chrome_options)
+    driver.maximize_window()
+    driver.get(ReadConfig.get_url())
+
+    yield driver
+    driver.quit()
+
+# This block of code is to take a screenshot.
+@pytest.hookimpl(tryfirst=True, hookwrapper=True)
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
+    if report.when == "call" and report.failed:
+        driver = item.funcargs.get("setup")
+        if driver:
+            project_root = os.path.dirname(os.path.abspath(__file__))
+            screenshots_dir = os.path.join(project_root, "Screenshots")
+            os.makedirs(screenshots_dir, exist_ok=True)
+            screenshot_path = os.path.join(screenshots_dir, f"{item.name}.png")
+            driver.get_screenshot_as_file(screenshot_path)
+
+
+@pytest.fixture(scope="class")
+def setup_class():
+    chrome_options = Options()
+
+    # The primary flag to disable profile-based alerts and saved credentials
+    chrome_options.add_argument("--incognito")
+
+    # These additional flags ensure the "Automation" header doesn't
+    # trigger security popups while in incognito
+    chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+    chrome_options.add_experimental_option("useAutomationExtension", False)
+
+    driver = webdriver.Chrome(options=chrome_options)
+    driver.maximize_window()
+    driver.get(ReadConfig.get_url())
+    print("Test Starts")
+
+    yield driver
+    print("Test Ends")
+    driver.quit()

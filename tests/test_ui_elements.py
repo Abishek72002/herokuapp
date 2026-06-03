@@ -1,0 +1,247 @@
+import pytest
+from pages.checkbox_page import CheckboxPage
+from pages.dropdown_page import DropDownPage
+from pages.alert_page import AlertPage
+from pages.dynamic_page import Dynamicpage
+from pages.drag_and_drop_page import Dragnddrop
+from pages.iframe_page import IframePage
+from pages.dynamic_controls_page import DynamicControls
+from pages.entryAd_page import AdPage
+
+
+class TestUiElements:
+    selection1 = "Option 2"
+    keys="abishek"
+
+
+    @pytest.mark.dropdown
+    def test_select_option2(self,setup):
+        self.driver = setup
+        self.dd=DropDownPage(self.driver)
+        self.dd.open_dropdown_page()
+        self.dd.select_by_visible_text(self.selection1)
+
+
+    @pytest.mark.dropdown
+    def test_verify_selected_option(self,setup):
+        self.driver = setup
+        self.dd = DropDownPage(self.driver)
+        self.dd.open_dropdown_page()
+        self.dd.select_by_visible_text(self.selection1)
+        actual_selection=self.dd.currently_selected_option()
+        expected_selection="Option 2"
+        assert expected_selection==actual_selection, f"expected: {expected_selection}, Got: {actual_selection}"
+
+
+    @pytest.mark.checkbox
+    def test_checkbox1(self,setup):
+        self.driver = setup
+        self.cb=CheckboxPage(self.driver)
+        self.cb.open_checkbox_page()
+        self.cb.click_checkbox1()
+
+
+    @pytest.mark.checkbox
+    def test_checkbox2(self,setup):
+        self.driver = setup
+        self.cb=CheckboxPage(self.driver)
+        self.cb.open_checkbox_page()
+        self.cb.click_checkbox2()
+
+
+    @pytest.mark.checkbox
+    def test_checkbox_return(self,setup):
+        self.driver=setup
+        self.cb = CheckboxPage(self.driver)
+        self.cb.open_checkbox_page()
+        self.cb.click_checkbox1()
+        self.cb.click_checkbox2()
+        checkbox_status=self.cb.checkbox_selected_or_not()
+        assert checkbox_status["checkbox_1"]
+        assert checkbox_status["checkbox_2"] is False
+
+
+    @pytest.mark.alert
+    def test_js_alert(self,setup):
+        self.driver=setup
+        self.alt=AlertPage(self.driver)
+        self.alt.open_alert_page()
+        self.alt.click_js_alert()
+        self.alt.accept_alert()
+        result=self.alt.get_result_text()
+        assert result == "You successfully clicked an alert"
+
+
+    @pytest.mark.alert
+    def test_js_confirm(self,setup):
+        self.driver = setup
+        self.alt = AlertPage(self.driver)
+        self.alt.open_alert_page()
+        self.alt.click_js_confirm()
+        self.alt.dismiss_alert()
+        result = self.alt.get_result_text()
+        assert result=="You clicked: Cancel"
+
+
+    @pytest.mark.alert
+    def test_js_prompt(self,setup):
+        self.driver = setup
+        self.alt = AlertPage(self.driver)
+        self.alt.open_alert_page()
+        self.alt.click_js_prompt()
+        self.alt.send_keys_to_alert(self.keys)
+        result=self.alt.get_result_text()
+        assert result == f"You entered: {self.keys}"
+
+
+    @pytest.mark.loading
+    def test_dynamic_loading_explicit(self,setup):
+        self.driver=setup
+        self.load=Dynamicpage(self.driver)
+        self.load.open_dynamic_page()
+        self.load.click_example1()
+        self.load.click_start()
+        self.load.wait_for_loading_to_finish()
+        assert self.load.get_finish_text() == "Hello World!"
+
+
+    @pytest.mark.loading
+    def test_dynamic_loading_fluent(self, setup):
+        self.driver = setup
+        self.load = Dynamicpage(self.driver)
+        self.load.open_dynamic_page()
+        self.load.click_example1()
+        self.load.click_start()
+        assert self.load.get_finish_text() == "Hello World!"
+
+
+    @pytest.mark.drag
+    def test_perform_drag_and_drop_a_to_b(self,setup):
+        self.driver=setup
+        self.drag=Dragnddrop(self.driver)
+        self.drag.enter_drag_and_drop_page()
+        self.drag.locate_a_and_b()
+        self.drag.perform_drag_and_drop_a_to_b()
+        text_a,text_b=self.drag.grb_text_from_columns()
+        assert text_a=='B'
+        assert text_b=='A'
+
+
+    @pytest.mark.drag
+    def test_perform_drag_and_drop_b_to_a(self, setup):
+        self.driver = setup
+        self.drag = Dragnddrop(self.driver)
+        self.drag.enter_drag_and_drop_page()
+        self.drag.locate_a_and_b()
+        self.drag.perform_drag_and_drop_b_to_a()
+        text_a, text_b = self.drag.grb_text_from_columns()
+        assert text_a=='B'
+        assert text_b=='A'
+
+
+    @pytest.mark.iframe
+    def test_open_iframe_page(self,setup):
+        self.driver=setup
+        self.ifm=IframePage(self.driver)
+        self.ifm.open_iframe_main_page()
+        self.ifm.open_iframe_page()
+        self.ifm.switch_to_iframe()
+        actual_text=self.ifm.get_iframe_text()
+        assert actual_text=="Your content goes here."
+
+
+    @pytest.mark.iframe
+    def test_open_nested_bottom_frame_page(self,setup):
+        self.driver=setup
+        self.ifm=IframePage(self.driver)
+        self.ifm.open_iframe_main_page()
+        self.ifm.open_nested_frame_page()
+        self.ifm.switch_to_bottom_frame()
+        actual_text=self.ifm.get_bottom_frame_text()
+        assert actual_text == "BOTTOM"
+
+
+    @pytest.mark.iframe
+    def test_open_nested_left_frame_page(self, setup):
+        self.driver = setup
+        self.ifm = IframePage(self.driver)
+        self.ifm.open_iframe_main_page()
+        self.ifm.open_nested_frame_page()
+        self.ifm.switch_to_top_frame()
+        self.ifm.switch_to_left_frame()
+        actual_text=self.ifm.get_left_frame_text()
+        assert actual_text == "LEFT"
+
+
+    @pytest.mark.iframe
+    def test_open_nested_middle_frame_page(self, setup):
+        self.driver = setup
+        self.ifm = IframePage(self.driver)
+        self.ifm.open_iframe_main_page()
+        self.ifm.open_nested_frame_page()
+        self.ifm.switch_to_top_frame()
+        self.ifm.switch_to_middle_frame()
+        actual_text=self.ifm.get_middle_frame_text()
+        assert actual_text == "MIDDLE"
+
+
+    @pytest.mark.iframe
+    def test_open_nested_right_frame_page(self, setup):
+        self.driver = setup
+        self.ifm = IframePage(self.driver)
+        self.ifm.open_iframe_main_page()
+        self.ifm.open_nested_frame_page()
+        self.ifm.switch_to_top_frame()
+        self.ifm.switch_to_right_frame()
+        actual_text=self.ifm.get_right_frame_text()
+        assert actual_text == "RIGHT"
+
+
+    @pytest.mark.parametrize("action, expected_message", [
+        ("remove", "It's gone!"),
+        ("add", "It's back!")
+    ])
+    @pytest.mark.dynamic_controls
+    def test_add_and_remove_button(self,setup,action, expected_message):
+        self.driver=setup
+        self.dyc=DynamicControls(self.driver)
+        self.dyc.open_dynamic_control_page()
+
+        if action=="remove":
+            self.dyc.remove_and_add_checkbox_button()
+
+        elif action=="add":
+            self.dyc.remove_and_add_checkbox_button()
+            self.dyc.remove_and_add_checkbox_button()
+
+        actual_text=self.dyc.get_checkbox_text()
+        assert actual_text==expected_message
+
+
+    @pytest.mark.parametrize("action, expected_message",[
+        ("Enable","It's enabled!"),
+        ("Disable","It's disabled!")
+    ])
+    @pytest.mark.dynamic_controls
+    def test_enable_disable_input_button(self,setup,action, expected_message):
+        self.driver = setup
+        self.dyc = DynamicControls(self.driver)
+        self.dyc.open_dynamic_control_page()
+
+        if action=="Enable":
+            self.dyc.enable_and_disable_input_button()
+
+        elif action=="Disable":
+            self.dyc.enable_and_disable_input_button()
+            self.dyc.enable_and_disable_input_button()
+
+        actual_text=self.dyc.get_input_text()
+        assert actual_text==expected_message
+
+
+    @pytest.mark.entryad
+    def test_entry_ad_page(self,setup):
+        self.driver = setup
+        self.ad=AdPage(self.driver)
+        self.ad.open_entry_ad_page()
+        self.ad.close_ad_page()
