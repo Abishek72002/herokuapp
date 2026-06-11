@@ -11,9 +11,10 @@ pages - page files for each page we are going to test. contains the script to ac
 
 test - Contains a test file which will cover multiple scenarios basically getting connection from page file to locate elements. each method will contain 1 scenario.
 
-configurations - contains config.ini file which actually holds url username  password but I don't get where exactly we use them. 
+configurations - contains config.ini file which actually holds url, username, password etc. This will pass data from config.ini -> readProperties.py
+-> conftest.py -> test files. To give a input to the tests, we use this config.ini file.
 
-utilities -     readproperties.py , this files actually passing url, username, password from cnofig.ini to   here. In test file we are getting date from here.
+utilities -  readproperties.py , this files actually passing url, username, password from cnofig.ini to   here. In test file we are getting date from here.
 
 screenshots - In case of failure, screenshots will be saved here.
 
@@ -23,7 +24,10 @@ pytest.ini - ini file present directly in the main directory. which is used to w
 
 
 ## How to Setup & Run
-install python, pytest, selenium, allure report, html report
+pip install -r requirements.txt
+pytest tests/
 
 ## Pages Covered
-As df following pages covered. for Remaining pages process going on rigorously. 
+checkbox, dynamic elements page, drag and drop, alert page, input page, drop down page, dynamic controls, iframe page, entry Ad page, login page.
+
+## Tech Stack

@@ -7,6 +7,8 @@ from pages.drag_and_drop_page import Dragnddrop
 from pages.iframe_page import IframePage
 from pages.dynamic_controls_page import DynamicControls
 from pages.entryAd_page import AdPage
+from pages.login_page import LoginPage
+from utilities.readProperties import ReadConfig
 
 
 class TestUiElements:
