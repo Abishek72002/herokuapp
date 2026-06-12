@@ -33,6 +33,7 @@ class TestUiElements:
         if "secure area" in actual_success_message:
             self.login.click_logout()
 
+
     @pytest.mark.dropdown
     def test_select_option2(self,setup):
         self.driver = setup
