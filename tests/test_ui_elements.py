@@ -9,6 +9,7 @@ from pages.dynamic_controls_page import DynamicControls
 from pages.entryAd_page import AdPage
 from pages.login_page import LoginPage
 from utilities.readProperties import ReadConfig
+from pages.forget_password_page import ForgetPasswordPage
 
 
 class TestUiElements:
@@ -263,3 +264,12 @@ class TestUiElements:
         self.ad=AdPage(self.driver)
         self.ad.open_entry_ad_page()
         self.ad.close_ad_page()
+
+
+    @pytest.mark.forget
+    def test_forget_password(self,setup):
+        self.driver=setup
+        self.fp=ForgetPasswordPage(self.driver)
+        self.fp.enter_forget_password_page()
+        self.fp.enter_emailID(ReadConfig.get_emailID())
+        self.fp.click_submit()
