@@ -29,3 +29,9 @@ class ReadConfig:
     def get_c_invalid_password():
         invalid_password = config.get('base access', 'c_invalid_password')
         return invalid_password
+
+
+    @staticmethod
+    def get_emailID():
+        emailID=config.get('base access', 'c_emailID')
+        return emailID
