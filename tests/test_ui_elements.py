@@ -274,3 +274,5 @@ class TestUiElements:
         self.fp.enter_forget_password_page()
         self.fp.enter_emailID(ReadConfig.get_emailID())
         self.fp.click_submit()
+        actual_text=self.fp.getting_text()
+        assert actual_text=="Internal Server Error"
