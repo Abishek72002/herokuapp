@@ -1,4 +1,5 @@
 import pytest
+import os
 from pages.checkbox_page import CheckboxPage
 from pages.dropdown_page import DropDownPage
 from pages.alert_page import AlertPage
@@ -10,6 +11,7 @@ from pages.entryAd_page import AdPage
 from pages.login_page import LoginPage
 from utilities.readProperties import ReadConfig
 from pages.forget_password_page import ForgetPasswordPage
+from pages.file_upload_page import FileUploadPage
 
 
 class TestUiElements:
@@ -275,4 +277,26 @@ class TestUiElements:
         self.fp.enter_emailID(ReadConfig.get_emailID())
         self.fp.click_submit()
         actual_text=self.fp.getting_text()
+        assert actual_text=="Internal Server Error"
+
+
+    @pytest.mark.upload
+    def test_successful_upload_file(self,setup):
+        self.driver=setup
+        self.upload_file=ReadConfig.get_upload_file()
+        self.up=FileUploadPage(self.driver)
+        self.up.open_file_upload_page()
+        self.up.uploading_file(self.upload_file)
+        self.up.hitting_submit()
+        actual_text=self.up.get_acknowledge_text()
+        filename = os.path.basename(self.upload_file)
+        assert actual_text==filename
+
+    @pytest.mark.upload
+    def test_unsuccessful_upload_file(self, setup):
+        self.driver = setup
+        self.up = FileUploadPage(self.driver)
+        self.up.open_file_upload_page()
+        self.up.hitting_submit()
+        actual_text = self.up.get_unsuccessful_text()
         assert actual_text=="Internal Server Error"
