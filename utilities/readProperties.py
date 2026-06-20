@@ -35,3 +35,9 @@ class ReadConfig:
     def get_emailID():
         emailID=config.get('base access', 'c_emailID')
         return emailID
+
+
+    @staticmethod
+    def get_upload_file():
+        upload_file_path=config.get('base access', 'c_upload_file_path')
+        return upload_file_path
