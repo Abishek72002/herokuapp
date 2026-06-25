@@ -12,6 +12,7 @@ from pages.login_page import LoginPage
 from utilities.readProperties import ReadConfig
 from pages.forget_password_page import ForgetPasswordPage
 from pages.file_upload_page import FileUploadPage
+from pages.sorted_table_page import SortTable
 
 
 class TestUiElements:
@@ -301,3 +302,14 @@ class TestUiElements:
         self.up.hitting_submit()
         actual_text = self.up.get_unsuccessful_text()
         assert actual_text=="Internal Server Error"
+
+
+    @pytest.mark.sortTable
+    def test_sort_table(self, setup):
+        self.driver=setup
+        self.st=SortTable(self.driver)
+        self.st.get_sort_table_page()
+        expected_data=self.st.sorting_the_list_by_ourself()
+        self.st.click_sort_button()
+        actual_data=self.st.adding_data_to_variable()
+        assert expected_data==actual_data, f"expected: {expected_data}, Got: {actual_data}"

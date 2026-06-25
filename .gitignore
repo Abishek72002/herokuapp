@@ -3,4 +3,4 @@
 .venv/
 **/__pycache__/
 Screenshots/
-test.py
+tests/test.py
