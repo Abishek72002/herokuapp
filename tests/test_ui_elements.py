@@ -13,6 +13,7 @@ from utilities.readProperties import ReadConfig
 from pages.forget_password_page import ForgetPasswordPage
 from pages.file_upload_page import FileUploadPage
 from pages.sorted_table_page import SortTable
+from pages.multiple_windows_page import MultipleWindows
 
 
 class TestUiElements:
@@ -313,3 +314,30 @@ class TestUiElements:
         self.st.click_sort_button()
         actual_data=self.st.adding_data_to_variable()
         assert expected_data==actual_data, f"expected: {expected_data}, Got: {actual_data}"
+
+
+    @pytest.mark.multipleWindows
+    def test_multiple_windows_handle_parent(self,setup):
+        self.driver=setup
+        self.mw=MultipleWindows(self.driver)
+        self.mw.enter_multiple_windows_page()
+        parent = self.driver.current_window_handle
+        self.mw.opening_new_window()
+        self.mw.switching_to_child_window(parent)
+        self.mw.switching_to_parent_window(parent)
+        actual_parent_text=self.mw.getting_parent_window_text()
+        expected_parent_text = "Opening a new window"
+        assert actual_parent_text==expected_parent_text, f"expected:{expected_parent_text},Got:{actual_parent_text}"
+
+
+    @pytest.mark.multipleWindows
+    def test_multiple_windows_handle_child(self, setup):
+        self.driver = setup
+        self.mw = MultipleWindows(self.driver)
+        self.mw.enter_multiple_windows_page()
+        parent = self.driver.current_window_handle
+        self.mw.opening_new_window()
+        self.mw.switching_to_child_window(parent)
+        actual_child_text = self.mw.getting_child_window_text()
+        expected_child_text = "New Window"
+        assert actual_child_text == expected_child_text, f"expected:{expected_child_text},Got:{actual_child_text}"
