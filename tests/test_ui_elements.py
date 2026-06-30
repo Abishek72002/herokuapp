@@ -14,6 +14,7 @@ from pages.forget_password_page import ForgetPasswordPage
 from pages.file_upload_page import FileUploadPage
 from pages.sorted_table_page import SortTable
 from pages.multiple_windows_page import MultipleWindows
+from pages.dynamic_loading_page import DynamicLoading
 
 
 class TestUiElements:
@@ -341,3 +342,17 @@ class TestUiElements:
         actual_child_text = self.mw.getting_child_window_text()
         expected_child_text = "New Window"
         assert actual_child_text == expected_child_text, f"expected:{expected_child_text},Got:{actual_child_text}"
+
+
+    @pytest.mark.parametrize("locator",[
+        DynamicLoading.DYNAMIC_LOAD_ONE , DynamicLoading.DYNAMIC_LOAD_TWO])
+    @pytest.mark.dynamicLoading
+    def test_dynamic_loading_one(self,setup,locator):
+        self.driver=setup
+        self.dl=DynamicLoading(self.driver)
+        self.dl.opening_dynamic_loading_page()
+        self.dl.opening_dynamic_load(locator)
+        self.dl.hitting_start_button()
+        actual_text=self.dl.getting_finish_text()
+        expected_text="Hello World!"
+        assert actual_text==expected_text, f"expected:{expected_text}, Actual{actual_text}"
