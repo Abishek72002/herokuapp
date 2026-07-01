@@ -1,6 +1,7 @@
 import pytest
 import os
 from pages.checkbox_page import CheckboxPage
+from pages.context_menu_page import ContextMenu
 from pages.dropdown_page import DropDownPage
 from pages.alert_page import AlertPage
 from pages.dynamic_page import Dynamicpage
@@ -15,6 +16,7 @@ from pages.file_upload_page import FileUploadPage
 from pages.sorted_table_page import SortTable
 from pages.multiple_windows_page import MultipleWindows
 from pages.dynamic_loading_page import DynamicLoading
+from pages.context_menu_page import ContextMenu
 
 
 class TestUiElements:
@@ -356,3 +358,14 @@ class TestUiElements:
         actual_text=self.dl.getting_finish_text()
         expected_text="Hello World!"
         assert actual_text==expected_text, f"expected:{expected_text}, Actual{actual_text}"
+
+
+    @pytest.mark.contextMenu
+    def test_context_menu(self,setup):
+        self.driver=setup
+        self.cm=ContextMenu(self.driver)
+        self.cm.opening_context_menu_page()
+        self.cm.clicking_context_box()
+        actual_alert_text=self.cm.switching_to_alert_and_accepting()
+        expected_alert_text="You selected a context menu"
+        assert expected_alert_text==actual_alert_text, f"expected:{expected_alert_text}, Actual{actual_alert_text}"
