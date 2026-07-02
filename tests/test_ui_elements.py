@@ -1,5 +1,8 @@
 import pytest
 import os
+
+from selenium.webdriver.common.keys import Keys
+
 from pages.checkbox_page import CheckboxPage
 from pages.context_menu_page import ContextMenu
 from pages.dropdown_page import DropDownPage
@@ -9,6 +12,7 @@ from pages.drag_and_drop_page import Dragnddrop
 from pages.iframe_page import IframePage
 from pages.dynamic_controls_page import DynamicControls
 from pages.entryAd_page import AdPage
+from pages.key_press_page import KeyPress
 from pages.login_page import LoginPage
 from utilities.readProperties import ReadConfig
 from pages.forget_password_page import ForgetPasswordPage
@@ -369,3 +373,17 @@ class TestUiElements:
         actual_alert_text=self.cm.switching_to_alert_and_accepting()
         expected_alert_text="You selected a context menu"
         assert expected_alert_text==actual_alert_text, f"expected:{expected_alert_text}, Actual{actual_alert_text}"
+
+    @pytest.mark.keyPress
+    @pytest.mark.parametrize("key_to_press, expected_text", [
+        (Keys.ESCAPE, "ESCAPE"),
+        (Keys.SHIFT, "SHIFT"),
+        (Keys.TAB, "TAB"),
+    ])
+    def test_key_press(self,setup,key_to_press,expected_text):
+        self.driver=setup
+        self.kp=KeyPress(self.driver)
+        self.kp.opening_key_press_page()
+        self.kp.giving_input(key_to_press)
+        result_text=self.kp.getting_acknowledgement_text()
+        assert result_text==expected_text
