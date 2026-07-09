@@ -1,10 +1,7 @@
 import pytest
 import os
-
 from selenium.webdriver.common.keys import Keys
-
 from pages.checkbox_page import CheckboxPage
-from pages.context_menu_page import ContextMenu
 from pages.dropdown_page import DropDownPage
 from pages.alert_page import AlertPage
 from pages.dynamic_page import Dynamicpage
@@ -24,8 +21,6 @@ from pages.context_menu_page import ContextMenu
 
 
 class TestUiElements:
-    selection1 = "Option 2"
-    keys="abishek"
 
     @pytest.mark.parametrize("username,password,expected_success_message", [
         (ReadConfig.get_username(), ReadConfig.get_password(), "You logged into a secure area!"),
@@ -46,21 +41,23 @@ class TestUiElements:
 
 
     @pytest.mark.dropdown
-    def test_select_option2(self,setup):
+    def test_select_option(self,setup):
+        selection = "Option 1"
         self.driver = setup
         self.dd=DropDownPage(self.driver)
         self.dd.open_dropdown_page()
-        self.dd.select_by_visible_text(self.selection1)
+        self.dd.select_by_visible_text(selection)
 
 
     @pytest.mark.dropdown
     def test_verify_selected_option(self,setup):
+        selection ="Option 1"
         self.driver = setup
         self.dd = DropDownPage(self.driver)
         self.dd.open_dropdown_page()
-        self.dd.select_by_visible_text(self.selection1)
+        self.dd.select_by_visible_text(selection)
         actual_selection=self.dd.currently_selected_option()
-        expected_selection="Option 2"
+        expected_selection="Option 1"
         assert expected_selection==actual_selection, f"expected: {expected_selection}, Got: {actual_selection}"
 
 
@@ -117,12 +114,13 @@ class TestUiElements:
     @pytest.mark.alert
     def test_js_prompt(self,setup):
         self.driver = setup
+        keys = "abishek"
         self.alt = AlertPage(self.driver)
         self.alt.open_alert_page()
         self.alt.click_js_prompt()
-        self.alt.send_keys_to_alert(self.keys)
+        self.alt.send_keys_to_alert(keys)
         result=self.alt.get_result_text()
-        assert result == f"You entered: {self.keys}"
+        assert result == f"You entered: {keys}"
 
 
     @pytest.mark.loading
@@ -374,11 +372,13 @@ class TestUiElements:
         expected_alert_text="You selected a context menu"
         assert expected_alert_text==actual_alert_text, f"expected:{expected_alert_text}, Actual{actual_alert_text}"
 
+
     @pytest.mark.keyPress
     @pytest.mark.parametrize("key_to_press, expected_text", [
         (Keys.ESCAPE, "ESCAPE"),
         (Keys.SHIFT, "SHIFT"),
         (Keys.TAB, "TAB"),
+        (Keys.BACKSPACE,"BACK_SPACE"),
     ])
     def test_key_press(self,setup,key_to_press,expected_text):
         self.driver=setup
