@@ -9,6 +9,7 @@ from pages.drag_and_drop_page import Dragnddrop
 from pages.iframe_page import IframePage
 from pages.dynamic_controls_page import DynamicControls
 from pages.entryAd_page import AdPage
+from pages.infinite_scroll_page import InfiniteScroll
 from pages.key_press_page import KeyPress
 from pages.login_page import LoginPage
 from utilities.readProperties import ReadConfig
@@ -387,3 +388,15 @@ class TestUiElements:
         self.kp.giving_input(key_to_press)
         result_text=self.kp.getting_acknowledgement_text()
         assert result_text==expected_text
+
+
+    def test_infinite_scroll(self,setup):
+        self.driver=setup
+        self.ifs=InfiniteScroll(self.driver)
+        self.ifs.open_infinite_scroll_page()
+        old_elements=self.ifs.get_elements_count()
+        while old_elements <= 14:
+            self.ifs.scroll_to_bottom()
+            current_elements=self.ifs.get_elements_count()
+            old_elements=current_elements
+        assert old_elements>=14
