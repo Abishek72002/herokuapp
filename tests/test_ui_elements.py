@@ -1,5 +1,6 @@
 import pytest
 import os
+from selenium.webdriver.chrome.webdriver import WebDriver
 from selenium.webdriver.common.keys import Keys
 from pages.checkbox_page import CheckboxPage
 from pages.dropdown_page import DropDownPage
@@ -19,6 +20,7 @@ from pages.sorted_table_page import SortTable
 from pages.multiple_windows_page import MultipleWindows
 from pages.dynamic_loading_page import DynamicLoading
 from pages.context_menu_page import ContextMenu
+from pages.basic_auth_page import BasicAuthPage
 
 
 class TestUiElements:
@@ -389,7 +391,7 @@ class TestUiElements:
         result_text=self.kp.getting_acknowledgement_text()
         assert result_text==expected_text
 
-
+    @pytest.mark.infinetescroll
     def test_infinite_scroll(self,setup):
         self.driver=setup
         self.ifs=InfiniteScroll(self.driver)
@@ -400,3 +402,13 @@ class TestUiElements:
             current_elements=self.ifs.get_elements_count()
             old_elements=current_elements
         assert old_elements>=14
+
+
+    @pytest.mark.basicAuth
+    def test_basic_auth_page(self,setup):
+        self.driver=setup
+        self.ba=BasicAuthPage(self.driver)
+        self.ba.open_basic_auth_page()
+        expected_message="Congratulations! You must have the proper credentials."
+        actual_message=self.ba.get_acknowledge_message()
+        assert expected_message==actual_message, f"Expected:{expected_message}, Actual:{actual_message}"
