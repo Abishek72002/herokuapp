@@ -1,12 +1,12 @@
 import pytest
 import os
-from selenium.webdriver.chrome.webdriver import WebDriver
 from selenium.webdriver.common.keys import Keys
 from pages.checkbox_page import CheckboxPage
 from pages.dropdown_page import DropDownPage
 from pages.alert_page import AlertPage
 from pages.dynamic_page import Dynamicpage
 from pages.drag_and_drop_page import Dragnddrop
+from pages.hover_page import Hover
 from pages.iframe_page import IframePage
 from pages.dynamic_controls_page import DynamicControls
 from pages.entryAd_page import AdPage
@@ -412,3 +412,18 @@ class TestUiElements:
         expected_message="Congratulations! You must have the proper credentials."
         actual_message=self.ba.get_acknowledge_message()
         assert expected_message==actual_message, f"Expected:{expected_message}, Actual:{actual_message}"
+
+
+    @pytest.mark.hover
+    @pytest.mark.parametrize("index,expected_name",
+                             [(0,"user1"),
+                              (1,"user2"),
+                              (2,"user3")
+    ])
+    def testing_hover_page(self,setup,index,expected_name):
+        self.driver=setup
+        self.h=Hover(self.driver)
+        self.h.open_hover_page()
+        self.h.hover_over_user(index)
+        actual_name=self.h.get_caption_text(index)
+        assert expected_name==actual_name,f"Expected_name:{expected_name}, Actual_name:{actual_name}"
