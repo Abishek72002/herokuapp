@@ -1,6 +1,8 @@
 import pytest
 import os
 from selenium.webdriver.common.keys import Keys
+
+from pages.add_remove_page import AddRemoveButton
 from pages.checkbox_page import CheckboxPage
 from pages.dropdown_page import DropDownPage
 from pages.alert_page import AlertPage
@@ -427,3 +429,13 @@ class TestUiElements:
         self.h.hover_over_user(index)
         actual_name=self.h.get_caption_text(index)
         assert expected_name==actual_name,f"Expected_name:{expected_name}, Actual_name:{actual_name}"
+
+
+    def testing_add_and_delete_button(self,setup):
+        self.driver=setup
+        self.adr=AddRemoveButton(self.driver)
+        self.adr.open_add_and_remove_page()
+        self.adr.adding_delete_button()
+        self.adr.removing_delete_button()
+        remaining_delete_buttons=self.adr.get_delete_button_count()
+        assert remaining_delete_buttons==0
