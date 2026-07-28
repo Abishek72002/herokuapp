@@ -1,13 +1,13 @@
 import pytest
 import os
 from selenium.webdriver.common.keys import Keys
-
 from pages.add_remove_page import AddRemoveButton
 from pages.checkbox_page import CheckboxPage
 from pages.dropdown_page import DropDownPage
 from pages.alert_page import AlertPage
 from pages.dynamic_page import Dynamicpage
 from pages.drag_and_drop_page import Dragnddrop
+from pages.horizontal_slider_page import HorizontalSlider
 from pages.hover_page import Hover
 from pages.iframe_page import IframePage
 from pages.dynamic_controls_page import DynamicControls
@@ -439,3 +439,19 @@ class TestUiElements:
         self.adr.removing_delete_button()
         remaining_delete_buttons=self.adr.get_delete_button_count()
         assert remaining_delete_buttons==0
+
+
+    @pytest.mark.slider
+    @pytest.mark.parametrize("input_value,expected_value",[
+                                                           (10,"3"),
+                                                           (25,"3.5"),
+                                                           (35,"4")
+    ])
+
+    def testing_horizontal_slider(self,setup,input_value,expected_value):
+        self.driver=setup
+        self.hs=HorizontalSlider(self.driver)
+        self.hs.enter_horizontal_slider_page()
+        self.hs.move_slider(input_value)
+        actual_value=self.hs.get_range_value()
+        assert actual_value==expected_value
