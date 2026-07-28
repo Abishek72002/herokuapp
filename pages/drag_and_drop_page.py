@@ -1,4 +1,3 @@
-from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.common.by import By
@@ -6,7 +5,6 @@ from selenium.webdriver import ActionChains
 
 
 class Dragnddrop:
-
     DRAG_AND_DROP_PAGE=(By.LINK_TEXT,"Drag and Drop")
     COLUMN_A=(By.ID, "column-a")
     COLUMN_A_TEXT=(By.XPATH, "//div[@id='column-a']/header")
