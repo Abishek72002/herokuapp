@@ -31,4 +31,4 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y xvfb
-          xvfb-run --auto-servernum pytest test_ui_elements.py -rA
+          xvfb-run --auto-servernum pytest tests/test_ui_elements.py
