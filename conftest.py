@@ -5,22 +5,43 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.edge.options import Options
 from utilities.readProperties import ReadConfig
 
+
 @pytest.fixture()
 def setup():
-    edge_options = Options()
-    
-    # The primary flag to disable profile-based alerts and saved credentials
-    edge_options.add_argument("--inprivate")
+    chrome_options = Options()
 
-    # These additional flags ensure the "Automation" header doesn't
-    # trigger security popups while in incognito
-    edge_options.add_experimental_option("excludeSwitches", ["enable-automation"])
-    edge_options.add_experimental_option("useAutomationExtension", False)
-    driver = webdriver.Chrome(options=edge_options)
+    chrome_options.add_argument("--incognito")
+    chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+    chrome_options.add_experimental_option("useAutomationExtension", False)
+
+    chrome_options.add_argument("--headless=new")
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
+
+    driver = webdriver.Chrome(options=chrome_options)
     driver.maximize_window()
     driver.get(ReadConfig.get_url())
+    print("Test Starts")
     yield driver
+    print("Test Ends")
     driver.quit()
+
+# @pytest.fixture()
+# def setup():
+#     edge_options = Options()
+#
+#     # The primary flag to disable profile-based alerts and saved credentials
+#     edge_options.add_argument("--inprivate")
+#
+#     # These additional flags ensure the "Automation" header doesn't
+#     # trigger security popups while in incognito
+#     edge_options.add_experimental_option("excludeSwitches", ["enable-automation"])
+#     edge_options.add_experimental_option("useAutomationExtension", False)
+#     driver = webdriver.Chrome(options=edge_options)
+#     driver.maximize_window()
+#     driver.get(ReadConfig.get_url())
+#     yield driver
+#     driver.quit()
 
 # This block of code is to take a screenshot.
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
