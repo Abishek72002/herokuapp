@@ -39,5 +39,6 @@ class ReadConfig:
 
     @staticmethod
     def get_upload_file():
-        upload_file_path=config.get('base access', 'c_upload_file_path')
-        return upload_file_path
+        upload_file_path = config.get('base access', 'c_upload_file_path')
+        project_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        return os.path.join(project_root, upload_file_path)
