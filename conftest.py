@@ -21,9 +21,7 @@ def setup():
     driver = webdriver.Chrome(options=chrome_options)
     driver.maximize_window()
     driver.get(ReadConfig.get_url())
-    print("Test Starts")
     yield driver
-    print("Test Ends")
     driver.quit()
 
 # @pytest.fixture()
@@ -62,13 +60,13 @@ def pytest_runtest_makereport(item, call):
 def setup_class():
     chrome_options = Options()
 
-    # The primary flag to disable profile-based alerts and saved credentials
     chrome_options.add_argument("--incognito")
-
-    # These additional flags ensure the "Automation" header doesn't
-    # trigger security popups while in incognito
     chrome_options.add_experimental_option("excludeSwitches", ["enable-automation"])
     chrome_options.add_experimental_option("useAutomationExtension", False)
+
+    chrome_options.add_argument("--headless=new")
+    chrome_options.add_argument("--no-sandbox")
+    chrome_options.add_argument("--disable-dev-shm-usage")
 
     driver = webdriver.Chrome(options=chrome_options)
     driver.maximize_window()
