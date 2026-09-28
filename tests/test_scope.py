@@ -1,7 +1,4 @@
-import pytest
 from pages.input_page import InputsPage
-
-
 class TestScope:
 
 
