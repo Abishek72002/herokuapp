@@ -1,4 +1,6 @@
 import os
+import time
+
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -47,7 +49,7 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     report = outcome.get_result()
     if report.when == "call" and report.failed:
-        driver = item.funcargs.get("setup")
+        driver = item.funcargs.get("setup") or item.funcargs.get("setup_class")
         if driver:
             project_root = os.path.dirname(os.path.abspath(__file__))
             screenshots_dir = os.path.join(project_root, "Screenshots")
@@ -69,8 +71,21 @@ def setup_class():
     chrome_options.add_argument("--disable-dev-shm-usage")
     chrome_options.add_argument("--window-size=1920,1080")
 
-    driver = webdriver.Chrome(options=chrome_options)
-    driver.get(ReadConfig.get_url())
+    driver = None
+    for attempt in range(3):
+        try:
+            driver = webdriver.Chrome(options=chrome_options)
+            driver.set_page_load_timeout(45)
+            driver.get(ReadConfig.get_url())
+            break
+        except Exception:
+            if driver:
+                driver.quit()
+                driver = None
+            if attempt == 2:
+                raise
+            time.sleep(10)
+
     print("Test Starts")
 
     yield driver
