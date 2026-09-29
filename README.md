@@ -1,4 +1,5 @@
 ## Project Overview
+[![Tests](https://github.com/Abishek72002/herokuapp/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/Abishek72002/herokuapp/actions/workflows/test.yml)
 This project automates The Internet – Heroku App, a web application designed for practicing and 
 enhancing web automation skills.
 
