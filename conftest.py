@@ -1,10 +1,8 @@
 import os
 import time
-
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
-from selenium.webdriver.edge.options import Options
 from utilities.readProperties import ReadConfig
 
 
@@ -25,23 +23,6 @@ def setup():
     driver.get(ReadConfig.get_url())
     yield driver
     driver.quit()
-
-# @pytest.fixture()
-# def setup():
-#     edge_options = Options()
-#
-#     # The primary flag to disable profile-based alerts and saved credentials
-#     edge_options.add_argument("--inprivate")
-#
-#     # These additional flags ensure the "Automation" header doesn't
-#     # trigger security popups while in incognito
-#     edge_options.add_experimental_option("excludeSwitches", ["enable-automation"])
-#     edge_options.add_experimental_option("useAutomationExtension", False)
-#     driver = webdriver.Chrome(options=edge_options)
-#     driver.maximize_window()
-#     driver.get(ReadConfig.get_url())
-#     yield driver
-#     driver.quit()
 
 # This block of code is to take a screenshot.
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
