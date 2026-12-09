@@ -6,7 +6,7 @@ class ForgetPasswordPage:
     FORGET_PASSWORD_PAGE=(By.LINK_TEXT,"Forgot Password")
     EMAIL_INPUT=(By.ID,"email")
     SUBMIT_BUTTON=(By.ID,"form_submit")
-    ERROR_TEXT=(By.ID, "content")
+    ERROR_TEXT=(By.XPATH, "//div[@id='content']")
 
     def __init__(self,driver):
         self.driver=driver
@@ -23,5 +23,5 @@ class ForgetPasswordPage:
         self.wait.until(EC.element_to_be_clickable(self.SUBMIT_BUTTON)).click()
 
     def getting_text(self):
-        error_text=self.wait.until(EC.presence_of_element_located(self.ERROR_TEXT)).text
+        error_text=self.wait.until(EC.visibility_of_element_located(self.ERROR_TEXT)).text
         return error_text
