@@ -7,7 +7,7 @@ class FileUploadPage:
     FILE_CHOOSE_BUTTON=(By.ID,"file-upload")
     FILE_SUBMIT_BUTTON=(By.ID,"file-submit")
     ACKNOWLEDGE_MESSAGE_TEXT=(By.ID,"uploaded-files")
-    UNSUCCESSFUL_MESSAGE_TEXT=(By.XPATH,"//h1[text()='Internal Server Error']")
+    UNSUCCESSFUL_MESSAGE_TEXT=(By.XPATH,"//div[@class='example']/h3")
 
     def __init__(self,driver):
         self.driver=driver

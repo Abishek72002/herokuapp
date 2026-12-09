@@ -6,7 +6,7 @@ class ForgetPasswordPage:
     FORGET_PASSWORD_PAGE=(By.LINK_TEXT,"Forgot Password")
     EMAIL_INPUT=(By.ID,"email")
     SUBMIT_BUTTON=(By.ID,"form_submit")
-    ERROR_TEXT=(By.XPATH,"//h1[text()='Internal Server Error']")
+    ERROR_TEXT=(By.ID, "content")
 
     def __init__(self,driver):
         self.driver=driver
