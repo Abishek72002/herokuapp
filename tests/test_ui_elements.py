@@ -268,8 +268,7 @@ class TestUiElements:
         self.fp.enter_emailID(ReadConfig.get_emailID())
         self.fp.click_submit()
         actual_text = self.fp.getting_text()
-        assert actual_text == "Internal Server Error"
-
+        assert actual_text == "Your e-mail's been sent!"
     @pytest.mark.upload
     def test_successful_upload_file(self, setup):
         self.driver = setup
