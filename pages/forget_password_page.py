@@ -23,5 +23,6 @@ class ForgetPasswordPage:
         self.wait.until(EC.element_to_be_clickable(self.SUBMIT_BUTTON)).click()
 
     def getting_text(self):
+        self.wait.until(EC.url_contains("email_sent"))
         error_text=self.wait.until(EC.visibility_of_element_located(self.ERROR_TEXT)).text
         return error_text
